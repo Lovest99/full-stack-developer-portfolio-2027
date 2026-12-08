@@ -10,8 +10,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #15191D;
-    background-color: #F6F5F1;
+    color: #F8FAFC;
+    background-color: #090C11;
   }
 
   h1, h2, h3, .font-display {
@@ -23,26 +23,42 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* High-contrast editorial heading gradients */
-.heading-gradient {
-  background: linear-gradient(115deg, #15191D 0%, #1E3A8A 52%, #2E63D6 100%);
+/* Luminous high-contrast heading gradients on Dark Obsidian surfaces */
+.heading-gradient-dark {
+  background: linear-gradient(108deg, #FFFFFF 0%, #E2E8F0 40%, #93C5FD 76%, #6EE7B7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .heading-gradient-accent {
-  background: linear-gradient(110deg, #1D4ED8 0%, #2E63D6 55%, #0284C7 100%);
+  background: linear-gradient(105deg, #60A5FA 0%, #38BDF8 52%, #34D399 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.heading-gradient-dark {
-  background: linear-gradient(115deg, #FFFFFF 0%, #E0F2FE 55%, #60A5FA 100%);
+/* Crisp midnight-to-cobalt gradients on Light Architectural Paper surfaces */
+.heading-gradient {
+  background: linear-gradient(108deg, #090C11 0%, #1E3A8A 56%, #2563EB 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.heading-gradient-light-accent {
+  background: linear-gradient(105deg, #1D4ED8 0%, #2563EB 55%, #0D9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle architectural grid texture */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 @keyframes pageEnter {

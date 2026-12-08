@@ -159,37 +159,37 @@ export function CommandSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[11vh] px-4 bg-slate-950/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[11vh] px-4 bg-[#090C11]/80 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="Site-wide quick search"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white border border-[#DFDDD6] rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-xl bg-[#0D1117] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden text-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#DFDDD6]">
-          <Search className="w-4 h-4 text-[#6E7378] shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
+          <Search className="w-4 h-4 text-[#38BDF8] shrink-0" aria-hidden="true" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to page, case study, Analytico Lab, or CV..."
-            className="w-full text-sm text-[#15191D] placeholder:text-[#90949A] focus:outline-none"
+            className="w-full text-sm bg-transparent text-white placeholder:text-slate-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quick search"
-            className="p-1.5 text-[#6E7378] hover:text-[#15191D] rounded-md cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-white rounded-md cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto divide-y divide-[#F1EFE9]">
+        <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/80">
           {filtered.map((item, idx) => {
             const isSelected = idx === activeIndex;
             return (
@@ -202,23 +202,25 @@ export function CommandSearchModal({
                 }}
                 onMouseEnter={() => setActiveIndex(idx)}
                 className={`w-full text-left px-4 py-3 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
-                  isSelected ? 'bg-[#F3F2EC]' : 'bg-white hover:bg-[#FAF9F6]'
+                  isSelected
+                    ? 'bg-[#161E2E]'
+                    : 'bg-[#0D1117] hover:bg-[#131924]'
                 }`}
               >
                 <div className="min-w-0 space-y-0.5">
-                  <div className="text-[11px] font-mono text-[#2E63D6] font-medium">
+                  <div className="text-[11px] font-mono text-[#38BDF8] font-medium">
                     {item.group}
                   </div>
-                  <div className="text-sm font-semibold text-[#15191D] truncate">
+                  <div className="text-sm font-semibold text-white truncate">
                     {item.title}
                   </div>
-                  <div className="text-xs text-[#6E7378] truncate">
+                  <div className="text-xs text-slate-400 truncate">
                     {item.subtitle}
                   </div>
                 </div>
                 <ArrowRight
                   className={`w-4 h-4 shrink-0 transition-opacity ${
-                    isSelected ? 'text-[#2E63D6] opacity-100' : 'text-[#C8C6BE]'
+                    isSelected ? 'text-[#38BDF8] opacity-100' : 'text-slate-600'
                   }`}
                   aria-hidden="true"
                 />
@@ -226,13 +228,13 @@ export function CommandSearchModal({
             );
           })}
           {filtered.length === 0 && (
-            <div className="py-8 text-center text-sm text-[#6E7378]">
+            <div className="py-8 text-center text-sm text-slate-400">
               No matching pages or projects found.
             </div>
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-[#FAF9F6] border-t border-[#DFDDD6] flex items-center justify-between text-[11px] font-mono text-[#6E7378]">
+        <div className="px-4 py-2.5 bg-[#090C11] border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
           <span>↑ ↓ navigate · Enter open</span>
           <span>ESC close</span>
         </div>

@@ -182,7 +182,7 @@ export function AnalyticoLab() {
   return (
     <section
       id="lab"
-      className="py-16 sm:py-20 bg-[#15191D] text-slate-100 border-y border-slate-800"
+      className="py-16 sm:py-20 bg-[#0D1117] text-slate-100 border-y border-slate-800"
     >
       <div className="max-w-[1200px] mx-auto px-6 space-y-10">
         {/* Top Intro & Controls */}

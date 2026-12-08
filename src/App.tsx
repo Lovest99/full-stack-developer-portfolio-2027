@@ -77,7 +77,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#F6F5F1] text-[#15191D]">
+    <div id="top" className="min-h-screen flex flex-col bg-[#090C11] text-slate-100">
       <Header pathname={pathname} onNavigate={navigate} />
 
       <main id="main-content" className="flex-1 no-print">

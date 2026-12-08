@@ -14,27 +14,27 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
   };
 
   return (
-    <footer className="no-print border-t border-[#DFDDD6] bg-[#15191D] text-slate-300">
+    <footer className="no-print border-t border-slate-800 bg-[#090C11] text-slate-300">
       {/* Intro CTA Band */}
-      <div className="border-b border-slate-800 py-14 sm:py-16">
+      <div className="border-b border-slate-800/80 py-14 sm:py-16">
         <div className="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7 space-y-3">
-            <p className="text-xs font-mono text-sky-400">
+            <p className="text-xs font-mono text-[#38BDF8]">
               BRIGHT CHETENI / THE NEXT CONVERSATION
             </p>
             <a
               href="/contact"
               onClick={(e) => handleLink(e, '/contact')}
-              className="group inline-flex items-end gap-3 font-display text-3xl sm:text-5xl font-bold tracking-tight text-white hover:text-sky-300 transition-colors"
+              className="group inline-flex items-end gap-3 font-display text-3xl sm:text-5xl font-bold tracking-tight transition-colors"
             >
               <span>
-                Let’s make it{' '}
-                <span className="font-serif italic font-normal text-sky-400">
+                <span className="heading-gradient-dark">Let’s make it </span>
+                <span className="font-serif italic font-normal heading-gradient-accent">
                   work.
                 </span>
               </span>
               <ArrowUpRight
-                className="w-7 h-7 mb-1 text-slate-400 group-hover:text-sky-300 transition-colors"
+                className="w-7 h-7 mb-1 text-slate-400 group-hover:text-[#38BDF8] transition-colors"
                 aria-hidden="true"
               />
             </a>
@@ -49,7 +49,7 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#15191D] bg-white hover:bg-sky-100 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px] cursor-pointer"
               >
                 <span>Start a conversation</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
                 href={PROFILE.cvPdfUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-200 border border-slate-700 hover:border-slate-500 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-200 bg-[#111620] border border-slate-700 hover:border-slate-500 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[42px]"
               >
                 <span>Download Public CV</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -70,14 +70,14 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
 
       {/* Main Footer Grid */}
       <div className="max-w-[1200px] mx-auto px-6 py-12 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800/80">
           <div className="md:col-span-5 space-y-3">
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
               className="font-display text-2xl font-bold text-white inline-block"
             >
-              BC<span className="text-sky-400">.</span>
+              BC<span className="text-[#38BDF8]">.</span>
             </a>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               AI systems engineer &amp; full-stack product developer. Based in
@@ -88,7 +88,7 @@ export function Footer({ onNavigate, onOpenCV, onOpenSearch }: FooterProps) {
               onClick={onOpenSearch}
               className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-white transition-colors cursor-pointer pt-1"
             >
-              <Command className="w-3.5 h-3.5" aria-hidden="true" />
+              <Command className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
               <span>Quick jump search (⌘K)</span>
             </button>
           </div>

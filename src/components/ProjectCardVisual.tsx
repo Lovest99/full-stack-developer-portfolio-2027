@@ -7,10 +7,10 @@ interface ProjectCardVisualProps {
 export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
   if (project.id === 'analytico') {
     return (
-      <div className="w-full h-full bg-[#15191D] text-slate-100 p-6 flex flex-col justify-between select-none">
+      <div className="w-full h-full bg-[#0D1117] text-slate-100 p-6 flex flex-col justify-between select-none">
         <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
           <span>ANALYTICO / SAMPLE RUN</span>
-          <span className="text-sky-400">LOCAL · NO AI API</span>
+          <span className="text-[#38BDF8]">LOCAL · NO AI API</span>
         </div>
 
         <div className="my-auto py-3 space-y-3">
@@ -23,7 +23,6 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
             </span>
           </div>
 
-          {/* Minimalist SVG bar rhythm representing 12 months with Month 09 outlier */}
           <svg
             viewBox="0 0 240 48"
             className="w-full h-11"
@@ -42,7 +41,9 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
                     width="13"
                     height={h}
                     rx="2"
-                    fill={isOutlier ? '#F59E0B' : idx === 11 ? '#38BDF8' : '#334155'}
+                    fill={
+                      isOutlier ? '#F59E0B' : idx === 11 ? '#34D399' : '#1E293B'
+                    }
                   />
                 );
               }
@@ -58,21 +59,28 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
     );
   }
 
-  const isDark = project.id === 'killzone-ai' || project.id === 'towmate';
+  const isDark =
+    project.id === 'killzone-ai' ||
+    project.id === 'towmate' ||
+    project.id === 'relay-ai';
 
   return (
     <div
       className={`w-full h-full p-6 flex flex-col justify-between select-none ${
-        isDark ? 'bg-[#15191D] text-slate-100' : 'bg-[#EEEDE7] text-[#15191D]'
+        isDark
+          ? 'bg-[#0D1117] text-slate-100'
+          : 'bg-gradient-to-br from-[#F8FAFC] to-[#E2E8F0] text-[#090C11]'
       }`}
     >
       <div
         className={`flex items-center justify-between text-[11px] font-mono ${
-          isDark ? 'text-slate-400' : 'text-[#6E7378]'
+          isDark ? 'text-slate-400' : 'text-slate-500'
         }`}
       >
         <span>{project.domain}</span>
-        <span>{project.stage}</span>
+        <span className={isDark ? 'text-[#34D399]' : 'text-[#2563EB] font-medium'}>
+          {project.stage}
+        </span>
       </div>
 
       <div className="my-auto py-4 flex items-center justify-between gap-4">
@@ -81,12 +89,12 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
         </div>
         <div
           className={`h-px flex-1 ${
-            isDark ? 'bg-slate-700' : 'bg-[#D3D1C8]'
+            isDark ? 'bg-slate-800' : 'bg-slate-300'
           }`}
         />
         <span
           className={`font-mono text-xs tabular-nums ${
-            isDark ? 'text-sky-400' : 'text-[#2E63D6]'
+            isDark ? 'text-[#38BDF8]' : 'text-[#2563EB]'
           }`}
         >
           {project.index} / {project.year}
@@ -95,7 +103,7 @@ export function ProjectCardVisual({ project }: ProjectCardVisualProps) {
 
       <div
         className={`text-xs font-mono truncate ${
-          isDark ? 'text-slate-400' : 'text-[#6E7378]'
+          isDark ? 'text-slate-400' : 'text-slate-600'
         }`}
       >
         {project.caseStudy.publicEvidenceLabel}

@@ -23,7 +23,7 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 no-print bg-[#F6F5F1]/92 backdrop-blur-md border-b border-[#DFDDD6]">
+    <header className="sticky top-0 z-40 no-print bg-[#090C11]/92 backdrop-blur-md border-b border-slate-800/80">
       <div className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
@@ -33,7 +33,7 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
             setMobileOpen(false);
             onNavigate('/');
           }}
-          className="font-display text-lg font-bold tracking-tight text-[#15191D] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E63D6] rounded-sm"
+          className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8] rounded-sm"
         >
           Bright Cheteni
         </a>
@@ -41,7 +41,7 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
         {/* Zone 2: 5 concise single-line text nav links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5A6067]"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400"
         >
           {NAV_LINKS.map((link) => {
             const active = isRouteActive(link.path);
@@ -54,10 +54,10 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   onNavigate(link.path);
                 }}
-                className={`transition-colors whitespace-nowrap shrink-0 py-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E63D6] rounded-sm ${
+                className={`transition-colors whitespace-nowrap shrink-0 py-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8] rounded-sm ${
                   active
-                    ? 'text-[#15191D] font-semibold underline decoration-[#2E63D6] decoration-2'
-                    : 'hover:text-[#15191D] hover:underline decoration-[#C8C6BE]'
+                    ? 'text-white font-semibold underline decoration-[#38BDF8] decoration-2'
+                    : 'hover:text-white hover:underline decoration-slate-600'
                 }`}
               >
                 {link.label}
@@ -74,10 +74,10 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
               setMobileOpen(false);
               onNavigate('/contact');
             }}
-            className={`hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E63D6] ${
+            className={`hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8] ${
               pathname === '/contact'
-                ? 'bg-[#2E63D6] text-white'
-                : 'bg-[#15191D] hover:bg-[#2E63D6] text-white'
+                ? 'bg-[#38BDF8] text-[#090C11]'
+                : 'bg-[#2563EB] hover:bg-[#3B82F6] text-white'
             }`}
           >
             Let’s talk
@@ -88,7 +88,7 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-[#15191D] rounded-lg border border-[#DFDDD6] bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E63D6]"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-white rounded-lg border border-slate-700 bg-[#111620] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
           >
             {mobileOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#DFDDD6] bg-white px-6 py-4 space-y-2">
+        <div className="md:hidden border-t border-slate-800 bg-[#0D1117] px-6 py-4 space-y-2">
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {NAV_LINKS.map((link) => {
               const active = isRouteActive(link.path);
@@ -113,10 +113,10 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
                     setMobileOpen(false);
                     onNavigate(link.path);
                   }}
-                  className={`py-2.5 text-sm border-b border-[#F1EFE9] last:border-b-0 ${
+                  className={`py-2.5 text-sm border-b border-slate-800/80 last:border-b-0 ${
                     active
-                      ? 'font-semibold text-[#2E63D6]'
-                      : 'font-medium text-[#373B40] hover:text-[#2E63D6]'
+                      ? 'font-semibold text-[#38BDF8]'
+                      : 'font-medium text-slate-300 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -130,7 +130,7 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
                 setMobileOpen(false);
                 onNavigate('/notes');
               }}
-              className="py-2.5 text-sm font-medium text-[#373B40] hover:text-[#2E63D6]"
+              className="py-2.5 text-sm font-medium text-slate-300 hover:text-white"
             >
               Field Notes
             </a>
@@ -142,7 +142,7 @@ export function Header({ pathname, onNavigate }: HeaderProps) {
                 setMobileOpen(false);
                 onNavigate('/contact');
               }}
-              className="w-full py-2.5 px-4 text-sm font-semibold text-white bg-[#15191D] hover:bg-[#2E63D6] rounded-lg transition-colors min-h-[44px] cursor-pointer"
+              className="w-full py-2.5 px-4 text-sm font-semibold text-white bg-[#2563EB] hover:bg-[#3B82F6] rounded-lg transition-colors min-h-[44px] cursor-pointer"
             >
               Let’s talk
             </button>

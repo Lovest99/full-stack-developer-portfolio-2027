@@ -540,6 +540,126 @@ export const TOOLKIT: ToolkitGroup[] = [
   },
 ];
 
+export interface TechProofDetail {
+  name: string;
+  group: string;
+  experience: string;
+  usedIn: string[];
+  projectSlug?: string;
+}
+
+export const TECH_PROOF_MAP: Record<string, TechProofDetail> = {
+  TypeScript: {
+    name: 'TypeScript',
+    group: 'Product Interfaces',
+    experience:
+      'Primary language for typed UI state, CSV worker contracts, and strict API boundary models across Sichel Technologies and Webspect AI & Dev.',
+    usedIn: ['Analytico', 'Mist Corporate Services', 'LifeOS', 'Relay AI'],
+    projectSlug: 'analytico-ai',
+  },
+  React: {
+    name: 'React',
+    group: 'Product Interfaces',
+    experience:
+      'Builds responsive, component-driven web applications and PWAs with predictable state flows and accessible keyboard navigation.',
+    usedIn: ['Analytico', 'LifeOS', 'FarmCare Zim', 'TowMate'],
+    projectSlug: 'lifeos',
+  },
+  'Next.js': {
+    name: 'Next.js',
+    group: 'Product Interfaces',
+    experience:
+      'Powers production client sites and structured multipage portfolios with clean routing, metadata discipline, and optimized assets.',
+    usedIn: ['Mist Corporate Services', 'Killzone AI', 'TowMate'],
+    projectSlug: 'mist',
+  },
+  'Tailwind CSS': {
+    name: 'Tailwind CSS',
+    group: 'Product Interfaces',
+    experience:
+      'Maintains consistent spacing, typography scales, and responsive mobile-to-desktop layouts across client and internal tools.',
+    usedIn: ['Analytico', 'Mist Corporate Services', 'Hotel Management'],
+    projectSlug: 'analytico-ai',
+  },
+  Vite: {
+    name: 'Vite',
+    group: 'Product Interfaces',
+    experience:
+      'Fast local iteration and clean production bundling for interactive React workspaces and browser-side Web Worker tools.',
+    usedIn: ['LifeOS', 'Analytico Lab'],
+    projectSlug: 'lifeos',
+  },
+  PHP: {
+    name: 'PHP',
+    group: 'Systems & Storage',
+    experience:
+      'Production backend services, business rules, and Paynow payment integrations across operational web applications.',
+    usedIn: ['Sichel Technologies', 'Webspect Client Systems', 'FarmCare Zim'],
+    projectSlug: 'farmcare-zim',
+  },
+  Laravel: {
+    name: 'Laravel',
+    group: 'Systems & Storage',
+    experience:
+      'Structured MVC/API architecture, database migrations, authentication, and automated testing for business-critical software.',
+    usedIn: ['Sichel Technologies', 'Hotel Management', 'FarmCare Zim'],
+    projectSlug: 'hotel-management',
+  },
+  MySQL: {
+    name: 'MySQL',
+    group: 'Systems & Storage',
+    experience:
+      'Relational schema design, query indexing, and transactional consistency for client operations and business applications.',
+    usedIn: ['Sichel Technologies', 'Webspect AI & Dev', 'Hotel Management'],
+    projectSlug: 'hotel-management',
+  },
+  PostgreSQL: {
+    name: 'PostgreSQL',
+    group: 'Systems & Storage',
+    experience:
+      'Strict relational modeling, complex reporting queries, and backend persistence for modern SaaS and AI workflow apps.',
+    usedIn: ['Relay AI', 'Data & Workflow Systems'],
+    projectSlug: 'relay-ai',
+  },
+  Supabase: {
+    name: 'Supabase',
+    group: 'Systems & Storage',
+    experience:
+      'Rapid Postgres-backed auth, row-level access control, and real-time operational state prototyping.',
+    usedIn: ['TowMate', 'Rapid Product Prototypes'],
+    projectSlug: 'towmate',
+  },
+  'D3.js': {
+    name: 'D3.js',
+    group: 'Data & Delivery',
+    experience:
+      'Precision scale calculations, trend geometry, and custom SVG visual encoding for inspectable data interfaces.',
+    usedIn: ['Analytico', 'Data Visualization Prototypes'],
+    projectSlug: 'analytico-ai',
+  },
+  Redis: {
+    name: 'Redis',
+    group: 'Data & Delivery',
+    experience:
+      'Response caching, rate-limiting guardrails, and background queue coordination under production traffic.',
+    usedIn: ['Sichel Technologies', 'Backend Services'],
+  },
+  Elasticsearch: {
+    name: 'Elasticsearch',
+    group: 'Data & Delivery',
+    experience:
+      'Structured full-text search and fast filtering across large operational records.',
+    usedIn: ['Operational Search Systems'],
+  },
+  Git: {
+    name: 'Git',
+    group: 'Data & Delivery',
+    experience:
+      'Pull-request code review, release branching, CI/CD checks, and mentoring junior developers on clean commit discipline.',
+    usedIn: ['Sichel Technologies', 'All Repositories'],
+  },
+};
+
 export const FULL_SKILLS_MATRIX = [
   {
     category: 'Frontend Engineering',
