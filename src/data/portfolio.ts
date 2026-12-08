@@ -1,83 +1,90 @@
-export type ProjectCategory =
-  | 'All'
-  | 'Distributed Systems'
-  | 'Product & UI'
-  | 'Data & Pipelines';
+export type ProjectStage = 'All' | 'Live' | 'Complete' | 'In progress' | 'Preview';
 
-export interface ProjectBenchmark {
-  metric: string;
-  before: string;
-  after: string;
-  delta: string;
-}
-
-export interface ProjectItem {
-  id: string;
-  index: string;
-  title: string;
-  category: Exclude<ProjectCategory, 'All'>;
-  year: string;
-  client: string;
-  summary: string;
-  outcome: string;
-  featured?: boolean;
-  image?: string;
-  imageAlt?: string;
-  diagramType?: 'pipeline' | 'edge-auth';
+export interface ProjectCaseStudy {
+  documented: boolean;
+  publicEvidenceLabel: string;
+  roleSummary: string;
+  statusNote: string;
+  problem: string;
+  contribution: string;
+  decisions: string[];
+  systemSummary: string;
+  systemPoints: string[];
+  truthAndBoundaries: string;
+  nextIteration: string;
   stack: string[];
-  challenge: string;
-  solution: string;
-  benchmarks: ProjectBenchmark[];
-  repositoryUrl: string;
+  demoRoute?: string;
   liveUrl?: string;
 }
 
-export interface CapabilityItem {
+export interface ProjectEntry {
+  id: string;
+  slug: string;
+  index: string;
+  monogram: string;
+  title: string;
+  domain: string;
+  stage: Exclude<ProjectStage, 'All'>;
+  year: string;
+  tagline: string;
+  summary: string;
+  image?: string;
+  imageAlt?: string;
+  caseStudy: ProjectCaseStudy;
+}
+
+export interface CapabilityPillar {
+  index: string;
+  kicker: string;
+  title: string;
+  summary: string;
+  bullets: string[];
+  ctaLabel: string;
+  ctaRoute: string;
+}
+
+export interface TechItem {
+  name: string;
+  icon: string;
+}
+
+export interface ToolkitGroup {
   index: string;
   title: string;
-  summary: string;
-  technologies: string[];
-  guarantee: string;
+  principle: string;
+  tools: TechItem[];
 }
 
-export interface ArchitectureBlueprint {
-  id: string;
-  label: string;
-  headline: string;
-  description: string;
-  tradeoff: string;
-  layers: {
-    tier: string;
-    component: string;
-    detail: string;
-    latency: string;
-  }[];
-}
-
-export interface ExperienceItem {
+export interface ExperienceRole {
+  index: string;
   period: string;
-  role: string;
-  company: string;
-  location: string;
-  summary: string;
-  deliverable: string;
-}
-
-export interface TestimonialItem {
-  quote: string;
-  author: string;
+  stage: string;
   role: string;
   organization: string;
-  context: string;
+  locationOrScope: string;
+  headline: string;
+  summary: string;
+  highlights: string[];
 }
 
-export interface WritingItem {
+export interface EngineeringLayer {
+  index: string;
+  tier: string;
+  component: string;
+  detail: string;
+  rule: string;
+}
+
+export interface FieldNote {
   id: string;
-  date: string;
-  topic: string;
+  index: string;
+  category: string;
+  year: string;
   readTime: string;
   title: string;
-  excerpt: string;
+  summary: string;
+  actionLabel: string;
+  actionRoute: string;
   sections: {
     heading: string;
     body: string;
@@ -85,422 +92,629 @@ export interface WritingItem {
 }
 
 export const PROFILE = {
+  monogram: 'BC.',
   name: 'Bright Cheteni',
-  role: 'Staff Full Stack Engineer',
-  location: 'London, UK',
-  year: '2027',
-  email: 'brightcheteni1@gmail.com',
-  githubUrl: 'https://github.com/brightcheteni',
-  linkedinUrl: 'https://linkedin.com/in/brightcheteni',
-  availability: 'Available for Q1–Q2 2027 Staff & Principal Advisory',
-  heroImage: '/src/assets/images/hero_engineer_workspace_1796712581456.jpg',
-  heroImageAlt:
-    'Minimalist software architect workstation in natural daylight displaying clean system architecture layouts',
+  shortRole: 'AI Systems Engineer',
+  fullTitle: 'AI Systems Engineer & Full-Stack Product Developer',
+  availability: 'Open to senior engineering roles & select collaborations',
+  location: 'Bulawayo, Zimbabwe · Working globally',
+  heroHeadline: 'Complex ideas.',
+  heroHeadlineAccent: 'Working systems.',
+  heroLead:
+    'I turn ambitious ideas and tangled workflows into products people can actually use—combining product thinking, full-stack engineering and practical AI.',
+  email: 'bright@webspectit.com',
+  hiringMailto:
+    'mailto:bright@webspectit.com?subject=Engineering%20role%20for%20Bright',
+  founderWhatsappUrl:
+    'https://wa.me/263787679376?text=Hi%20Bright%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20product.',
+  whatsappNumber: '+263 78 767 9376',
+  whatsappUrl:
+    'https://wa.me/263787679376?text=Hi%20Bright%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk.',
+  linkedinUrl: 'https://www.linkedin.com/in/bright-cheteni-6a2597177/',
+  cvPdfUrl: '/Bright_Cheteni_Public_CV.pdf',
+  portraitImage: '/bright-cheteni-portrait.webp',
+  portraitAlt: 'Bright Cheteni at a desk with a Zimbabwe flag',
+  mistPosterImage: '/mist-scroll-poster.jpg',
+  mistPosterAlt: 'Mist Corporate Services website displayed in a Mac mockup',
+  education: {
+    degree: 'BSc in Computer Science',
+    institution: 'National University of Science and Technology (NUST)',
+    location: 'Zimbabwe',
+    period: '2020 — 2024',
+    dissertationTitle: 'Deep Learning for Pneumonia Detection in Chest X-Rays',
+    dissertationDetail:
+      'CNN prototype built in Python and TensorFlow with a Flask demonstration interface.',
+  },
 };
 
-export const KPI_METRICS = [
+export const HIRING_SNAPSHOT = [
   {
-    value: '8+ yrs',
-    label: 'Production Full Stack Delivery',
-    detail: 'TypeScript, Go, Rust & Postgres',
-  },
-  {
-    value: '99.98%',
-    label: 'Annual Core API Availability',
-    detail: 'Measured across 14B+ yearly requests',
-  },
-  {
-    value: '38ms',
-    label: 'Median Global P95 Latency',
-    detail: 'Multi-region read replicas & edge cache',
-  },
-  {
-    value: '14',
-    label: 'Shipped Production Platforms',
-    detail: 'Fintech ledgers, telemetry & SaaS',
-  },
-];
-
-export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'meridian-mesh',
     index: '01',
-    title: 'Meridian Compute Fabric',
-    category: 'Distributed Systems',
-    year: '2026',
-    client: 'Northbridge Cloud',
-    summary:
-      'Multi-region container scheduling control plane and live topology visualizer handling 42,000 ephemeral worker placements per minute.',
-    outcome: '-64% cold-start placement latency across 6 EU/US regions',
-    featured: true,
-    image: '/src/assets/images/project_distributed_mesh_1796712580974.jpg',
-    imageAlt:
-      'Isometric technical architectural rendering of a high-throughput distributed cloud compute cluster',
-    stack: ['Go', 'TypeScript', 'React 19', 'PostgreSQL', 'gRPC', 'NATS JetStream'],
-    challenge:
-      'Regional control planes suffered from split-brain state drift during failovers, pushing median container warm-up past 1.8 seconds under peak burst traffic.',
-    solution:
-      'Designed an append-only Raft-backed placement journal paired with optimistic edge leases and a React WebGL topology inspector for operators to replay scheduling decisions.',
-    benchmarks: [
-      { metric: 'P95 Placement Latency', before: '1,840ms', after: '660ms', delta: '-64%' },
-      { metric: 'Failover Recovery', before: '48s', after: '3.2s', delta: '-93%' },
-      { metric: 'Control Plane Memory', before: '14.2 GB', after: '5.8 GB', delta: '-59%' },
-    ],
-    repositoryUrl: 'https://github.com/brightcheteni/meridian-fabric',
-    liveUrl: 'https://meridian-fabric.example.dev',
+    label: 'Current Leadership',
+    value: 'Lead Software Engineer',
+    detail: 'Sichel Technologies · Mentors 2 junior devs · Owns planning to release',
   },
   {
-    id: 'kestrel-grid',
     index: '02',
-    title: 'Kestrel Financial Telemetry',
-    category: 'Product & UI',
-    year: '2026',
-    client: 'Kestrel Clearing',
-    summary:
-      'High-density settlement inspection workbench rendering 120,000+ streaming ledger events without main-thread frame drops.',
-    outcome: '60 fps virtualized ledger scrolling and -41% triage resolution time',
-    image: '/src/assets/images/project_realtime_canvas_1796712581514.jpg',
-    imageAlt:
-      'Minimalist aluminum display on limestone desk showing an engineering analytics grid interface',
-    stack: ['TypeScript', 'React', 'WebSockets', 'DuckDB-Wasm', 'Tailwind CSS', 'Node.js'],
-    challenge:
-      'Operations analysts waited up to 14 seconds for multi-currency reconciliation tables to filter and re-aggregate inside legacy React views.',
-    solution:
-      'Moved client-side ad-hoc aggregations into an in-browser DuckDB-Wasm worker synchronized via binary WebSocket deltas, paired with a strict keyboard-first command palette.',
-    benchmarks: [
-      { metric: 'Filter Query Time (100k rows)', before: '14,200ms', after: '68ms', delta: '-99.5%' },
-      { metric: 'Main Thread Blocking', before: '910ms', after: '11ms', delta: '-98.7%' },
-      { metric: 'Analyst Triage Time', before: '11.4 min', after: '6.7 min', delta: '-41%' },
-    ],
-    repositoryUrl: 'https://github.com/brightcheteni/kestrel-telemetry',
+    label: 'Independent Practice',
+    value: 'Webspect AI & Dev',
+    detail: 'Full-stack TypeScript, React, PHP/Laravel & SQL client builds',
   },
   {
-    id: 'prism-ir',
     index: '03',
-    title: 'Prism Schema Compiler',
-    category: 'Data & Pipelines',
-    year: '2025',
-    client: 'Open Source / Internal Platform',
-    summary:
-      'Zero-allocation TypeScript and SQL contract compiler generating end-to-end typed RPC clients, migrations, and OpenTelemetry spans from one AST.',
-    outcome: 'Adopted across 28 microservices with 0 runtime validation overhead',
-    image: '/src/assets/images/project_compiler_pipeline_1796712581202.jpg',
-    imageAlt:
-      'Precision milled brushed steel server modules and optical glass prisms arranged in a geometric grid',
-    stack: ['Rust', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'OpenTelemetry'],
-    challenge:
-      'API contract drift between Node.js BFF services and backend Go workers caused recurring production serialization regressions.',
-    solution:
-      'Built a deterministic schema compiler in Rust that emits strict TypeScript types, SQLite/Postgres migration diffs, and runtime binary codecs in under 120ms during CI.',
-    benchmarks: [
-      { metric: 'CI Codegen Time', before: '18.4s', after: '0.11s', delta: '-99.4%' },
-      { metric: 'Payload Serialization', before: '4.2ms', after: '0.35ms', delta: '-91%' },
-      { metric: 'Contract Incidents / Qtr', before: '9', after: '0', delta: '-100%' },
-    ],
-    repositoryUrl: 'https://github.com/brightcheteni/prism-compiler',
+    label: 'Degree & Research',
+    value: 'BSc Computer Science',
+    detail: 'NUST (2020–2024) · TensorFlow CNN Pneumonia Detection',
   },
   {
-    id: 'strata-ingest',
     index: '04',
-    title: 'Strata Zero-Copy Ingest',
-    category: 'Data & Pipelines',
-    year: '2025',
-    client: 'Verve Logistics',
-    summary:
-      'Backpressure-aware telemetry ingestion gateway batching IoT fleet heartbeats directly into partitioned Parquet object storage.',
-    outcome: '$18,400/mo cloud ingestion savings with 99.995% delivery durability',
-    diagramType: 'pipeline',
-    stack: ['Rust', 'Kafka', 'Apache Arrow', 'ClickHouse', 'Terraform'],
-    challenge:
-      'Unbounded JSON ingestion bursts saturated downstream warehouse clusters and triggered costly auto-scaling spikes during morning dispatch peaks.',
-    solution:
-      'Replaced stateless JSON consumers with a memory-bounded Arrow IPC pipeline that compacts micro-batches into Zstd-compressed Parquet segments every 5 seconds.',
-    benchmarks: [
-      { metric: 'Monthly Compute Spend', before: '$26,100', after: '$7,700', delta: '-70%' },
-      { metric: 'Ingest Throughput', before: '18k msg/s', after: '115k msg/s', delta: '+538%' },
-      { metric: 'End-to-End Query Freshness', before: '180s', after: '6s', delta: '-96%' },
-    ],
-    repositoryUrl: 'https://github.com/brightcheteni/strata-ingest',
-  },
-  {
-    id: 'gatehouse-auth',
-    index: '05',
-    title: 'Gatehouse Edge Session Mesh',
-    category: 'Distributed Systems',
-    year: '2024',
-    client: 'Helios Financial',
-    summary:
-      'Stateless cryptographic session revocation and Passkey/WebAuthn verification layer deployed across 34 global edge PoPs.',
-    outcome: 'Sub-8ms token verification with instant enterprise revocation',
-    diagramType: 'edge-auth',
-    stack: ['TypeScript', 'WebAuthn', 'Cloudflare Workers', 'Redis', 'PostgreSQL'],
-    challenge:
-      'Long-lived JWTs prevented immediate enterprise seat revocation, while centralizing introspection checks added 140ms to every European and APAC API request.',
-    solution:
-      'Combined short-lived Ed25519 edge tokens with a compact Bloom-filter revocation delta broadcast over pub/sub within 400ms globally.',
-    benchmarks: [
-      { metric: 'Auth Middleware P99', before: '146ms', after: '7.4ms', delta: '-95%' },
-      { metric: 'Revocation Propagation', before: '15 min', after: '0.4s', delta: '-99.9%' },
-      { metric: 'Passkey Sign-In Success', before: '89.2%', after: '98.6%', delta: '+9.4%' },
-    ],
-    repositoryUrl: 'https://github.com/brightcheteni/gatehouse-edge',
+    label: 'Public Verification',
+    value: 'Live Site + Local Lab',
+    detail: 'mist.co.zw in production · Analytico Web Worker CSV demo',
   },
 ];
 
-export const CAPABILITIES: CapabilityItem[] = [
+export const PROJECTS: ProjectEntry[] = [
+  {
+    id: 'analytico',
+    slug: 'analytico-ai',
+    index: '01',
+    monogram: 'A↗',
+    title: 'Analytico',
+    domain: 'Data & AI',
+    stage: 'Preview',
+    year: '2026',
+    tagline: 'Data you can question.',
+    summary:
+      'CSV exploration with local parsing, visible trend rules, outlier explanations, and inspectable rows.',
+    caseStudy: {
+      documented: true,
+      publicEvidenceLabel: 'Interactive local demo',
+      roleSummary:
+        'Independent product: product direction, experience design, and frontend engineering.',
+      statusNote: 'Interactive local demo live in Product Lab · No upload endpoint',
+      problem:
+        'A spreadsheet can hold the answer to a business question, but the first useful view often takes too much setup. Analytico explores a faster path from CSV to understandable patterns and questions.',
+      contribution:
+        'Independent product: product direction, experience design, and frontend engineering.',
+      decisions: [
+        'Start with a CSV rather than requiring integrations or account setup.',
+        'Show the raw data beside each finding so a visitor can check the conclusion.',
+        'Distinguish deterministic local analysis from AI-assisted interpretation.',
+      ],
+      systemSummary:
+        'The public Product Lab demo parses CSV files in a Web Worker, infers numeric columns, then computes summaries and chart series locally. Its analysis does not call an AI model or upload the file.',
+      systemPoints: [
+        'Instant sample dataset and local CSV file upload',
+        'Column selection, chart, first-to-last trend, and 2σ outlier explanation',
+        'Responsive table, explicit parse errors, and 5 MB / 20,000-row limits',
+      ],
+      truthAndBoundaries:
+        'An interactive local demo is available in the Product Lab. Product adoption and outcome metrics are not yet published. The public demo is intentionally bounded to a 5 MB CSV and 20,000 rows—a browser-side demonstration, not a hosted production analytics service.',
+      nextIteration:
+        'Add richer type inference and saved analysis when product infrastructure is ready.',
+      stack: ['React', 'TypeScript', 'Web Worker', 'SVG Charts', 'Tailwind CSS'],
+      demoRoute: '/lab/analytico',
+    },
+  },
+  {
+    id: 'mist-corporate',
+    slug: 'mist',
+    index: '02',
+    monogram: 'M/',
+    title: 'Mist Corporate Services',
+    domain: 'Client Website',
+    stage: 'Live',
+    year: '2026',
+    tagline: 'Clarity is a business tool.',
+    summary:
+      'A live public website for a broad professional services offer, with a direct path to enquiry.',
+    image: '/mist-scroll-poster.jpg',
+    imageAlt: 'Mist Corporate Services public website preview at mist.co.zw',
+    caseStudy: {
+      documented: true,
+      publicEvidenceLabel: 'Live public website (mist.co.zw)',
+      roleSummary: 'Web development and information architecture.',
+      statusNote: 'Live public website at mist.co.zw · Delivered via Webspect AI & Dev',
+      problem:
+        'Mist Corporate Services offers company registration, accounting, compliance, licensing, and advisory services. Visitors need to understand the services quickly and find a clear path to enquire.',
+      contribution: 'Web development and information architecture.',
+      decisions: [
+        'Organize services and packages around concrete client questions.',
+        'Keep enquiry paths visible across both mobile and desktop viewports.',
+        'Use a polished, practical presentation suited for a service-led corporate business.',
+      ],
+      systemSummary:
+        'A responsive public website with structured service, package, and contact journeys. Internal implementation details are omitted unless verified from source.',
+      systemPoints: [
+        'Service and package exploration architecture',
+        'Responsive navigation across mobile and desktop',
+        'Direct enquiry paths for company registration and advisory',
+      ],
+      truthAndBoundaries:
+        'The website is live at mist.co.zw. Traffic and conversion results have not been supplied, so this public case study uses only the live website and work I can directly describe—no client analytics numbers are fabricated.',
+      nextIteration:
+        'Add measured before-and-after results with client permission.',
+      stack: ['Web Development', 'Responsive Design', 'Information Architecture'],
+      liveUrl: 'https://mist.co.zw',
+    },
+  },
+  {
+    id: 'lifeos',
+    slug: 'lifeos',
+    index: '03',
+    monogram: 'L+',
+    title: 'LifeOS',
+    domain: 'Personal Product',
+    stage: 'Complete',
+    year: '2026',
+    tagline: 'Room for the important.',
+    summary:
+      'A connected frontend for personal planning. Product screenshots and a public walkthrough are being prepared.',
+    caseStudy: {
+      documented: true,
+      publicEvidenceLabel: 'Completed frontend; visual walkthrough forthcoming',
+      roleSummary: 'Independent product: interface and frontend engineering.',
+      statusNote: 'Frontend complete · Public captures & persistence walkthrough pending',
+      problem:
+        'Personal planning tools often scatter tasks, priorities, and review context across disconnected views. LifeOS brings them into a calmer connected experience.',
+      contribution: 'Independent product: interface and frontend engineering.',
+      decisions: [
+        'Use repeatable interface patterns across daily and weekly planning flows.',
+        'Keep primary navigation consistent as features grow.',
+        'Build a responsive component foundation ready for backend persistence.',
+      ],
+      systemSummary:
+        'A component-driven frontend architecture. Public repository and deployment links are awaiting verification.',
+      systemPoints: [
+        'Connected personal planning views',
+        'Responsive layouts across desktop and mobile',
+        'Reusable navigation and card patterns',
+      ],
+      truthAndBoundaries:
+        'Frontend work is complete. A public demo, screenshots, and measured outcomes are awaiting capture assets. The completed frontend is explicitly distinguished from future backend and data integration.',
+      nextIteration:
+        'Connect persistent storage and publish a visual walkthrough when ready.',
+      stack: ['React', 'Frontend Architecture', 'Product Design'],
+    },
+  },
+  {
+    id: 'killzone-ai',
+    slug: 'killzone-ai',
+    index: '04',
+    monogram: 'K/',
+    title: 'Killzone AI',
+    domain: 'Independent Product',
+    stage: 'Complete',
+    year: '2026',
+    tagline: 'A completed product awaiting a public walkthrough.',
+    summary:
+      'Independent AI-enabled product build completed; public walkthrough and documentation assets are currently being prepared.',
+    caseStudy: {
+      documented: false,
+      publicEvidenceLabel: 'Details and assets requested',
+      roleSummary: 'Independent product design and full-stack build.',
+      statusNote: 'Complete · Public walkthrough pending',
+      problem:
+        'Complex analytical workflows lose momentum when prompt logic, state, and output inspection live across separate tools.',
+      contribution:
+        'Designed and implemented the end-to-end application interface and workflow logic.',
+      decisions: [
+        'Constrain AI steps to explicit inputs and inspectable outputs.',
+        'Keep human review central before downstream actions.',
+      ],
+      systemSummary:
+        'Completed product build held offline pending public walkthrough preparation.',
+      systemPoints: [
+        'Completed application build',
+        'Public screenshots and walkthrough scheduled next',
+      ],
+      truthAndBoundaries:
+        'Listed in the project index for full context. Public walkthrough, repository link, and verified metrics are not yet published.',
+      nextIteration: 'Publish recorded walkthrough and public overview.',
+      stack: ['TypeScript', 'React', 'Next.js', 'Applied AI'],
+    },
+  },
+  {
+    id: 'relay-ai',
+    slug: 'relay-ai',
+    index: '05',
+    monogram: 'R→',
+    title: 'Relay AI',
+    domain: 'Independent Product',
+    stage: 'Preview',
+    year: '2026',
+    tagline: 'A sales pipeline product in development.',
+    summary:
+      'Pipeline clarity and timely follow-ups for lean teams, currently in active preview with demo documentation underway.',
+    caseStudy: {
+      documented: false,
+      publicEvidenceLabel: 'Demo and status requested',
+      roleSummary: 'Independent product architecture and engineering.',
+      statusNote: 'Preview · Active product development',
+      problem:
+        'Small teams miss warm follow-ups when traditional CRMs require heavy manual data entry at every stage.',
+      contribution:
+        'Shaping the pipeline workflow, status tracking, and human-reviewed follow-up assistance.',
+      decisions: [
+        'Prioritize follow-up visibility over bloated configuration panels.',
+        'Keep every assisted outreach message editable before sending.',
+      ],
+      systemSummary:
+        'Active product preview under Webspect AI & Dev.',
+      systemPoints: [
+        'Lead pipeline state transitions',
+        'Human-in-the-loop follow-up drafting',
+      ],
+      truthAndBoundaries:
+        'Currently in active preview; public demo credentials and customer metrics are not yet published.',
+      nextIteration: 'Release interactive sandbox preview.',
+      stack: ['TypeScript', 'React', 'PostgreSQL', 'AI Workflows'],
+    },
+  },
+  {
+    id: 'farmcare-zim',
+    slug: 'farmcare-zim',
+    index: '06',
+    monogram: 'F_',
+    title: 'FarmCare Zim',
+    domain: 'Agriculture Tech',
+    stage: 'In progress',
+    year: '2026',
+    tagline: 'Mobile-friendly tools for farm tasks and incidents.',
+    summary:
+      'Field-oriented web tools for recording farm operations, daily tasks, and incident workflows on mobile devices.',
+    caseStudy: {
+      documented: false,
+      publicEvidenceLabel: 'Progress screenshots requested',
+      roleSummary: 'Product scoping and full-stack mobile-first engineering.',
+      statusNote: 'In progress · Featured on Public CV',
+      problem:
+        'Farm operations teams often track field tasks and equipment or livestock incidents across paper notebooks and informal chat threads.',
+      contribution:
+        'Designing and building mobile-friendly task queues and structured incident reporting workflows.',
+      decisions: [
+        'Design touch-first mobile layouts usable outdoors on mid-range smartphones.',
+        'Keep incident logging short so field workers actually complete entries.',
+      ],
+      systemSummary:
+        'Active agriculture operations web application build.',
+      systemPoints: [
+        'Mobile-first task and incident capture flows',
+        'Structured operational history for farm managers',
+      ],
+      truthAndBoundaries:
+        'In active development; progress screenshots and field pilot metrics will be added once captured.',
+      nextIteration: 'Finalize field incident workflows and capture UI walkthrough.',
+      stack: ['React', 'TypeScript', 'PHP / Laravel', 'SQL'],
+    },
+  },
+  {
+    id: 'hotel-management',
+    slug: 'hotel-management',
+    index: '07',
+    monogram: 'H°',
+    title: 'Hotel Management',
+    domain: 'Operations Product',
+    stage: 'In progress',
+    year: '2026',
+    tagline: 'An operations product whose public scope is being defined.',
+    summary:
+      'Hospitality operations software unifying room status, guest check-in readiness, and front-desk handoffs.',
+    caseStudy: {
+      documented: false,
+      publicEvidenceLabel: 'Brief and screenshots requested',
+      roleSummary: 'Full-stack product engineering and domain modeling.',
+      statusNote: 'In progress · Public scope being defined',
+      problem:
+        'Smaller hospitality properties juggle spreadsheets for bookings and verbal updates for housekeeping turnover.',
+      contribution:
+        'Modeling reservation state transitions alongside front-desk and housekeeping workflows.',
+      decisions: [
+        'Single source of truth for room readiness and guest arrivals.',
+        'Clear role-based views for reception and operations staff.',
+      ],
+      systemSummary: 'Operations product currently in active scoping and build.',
+      systemPoints: ['Room status & turnover workflow', 'Reservation & handoff view'],
+      truthAndBoundaries:
+        'In progress; public brief and interface screenshots are pending.',
+      nextIteration: 'Publish public scope brief and UI captures.',
+      stack: ['TypeScript', 'Laravel', 'MySQL', 'Tailwind CSS'],
+    },
+  },
+  {
+    id: 'towmate',
+    slug: 'towmate',
+    index: '08',
+    monogram: 'T↗',
+    title: 'TowMate',
+    domain: 'Mobility Product',
+    stage: 'In progress',
+    year: '2026',
+    tagline: 'Exploring a more dependable towing experience.',
+    summary:
+      'Roadside recovery and towing dispatch concept focused on transparent operator status and faster motorist coordination.',
+    caseStudy: {
+      documented: false,
+      publicEvidenceLabel: 'Brief and prototype requested',
+      roleSummary: 'Product exploration and prototype engineering.',
+      statusNote: 'In progress · Brief and prototype underway',
+      problem:
+        'Roadside breakdowns create high stress when motorists lack clear dispatch confirmation and realistic arrival visibility.',
+      contribution:
+        'Exploring mobile request flows and dispatcher coordination patterns.',
+      decisions: [
+        'Keep the emergency request flow minimal under high-stress conditions.',
+        'Provide clear dispatch checkpoints rather than ambiguous wait estimates.',
+      ],
+      systemSummary: 'Early-stage mobility prototype under exploration.',
+      systemPoints: ['Motorist request intake', 'Operator dispatch status tracking'],
+      truthAndBoundaries:
+        'Exploratory build in progress; prototype captures and brief pending.',
+      nextIteration: 'Complete clickable dispatch prototype.',
+      stack: ['TypeScript', 'React', 'Next.js', 'Supabase'],
+    },
+  },
+];
+
+export const CAPABILITIES: CapabilityPillar[] = [
   {
     index: '01.',
-    title: 'Frontend & Interaction Architecture',
+    kicker: 'Product Engineering',
+    title: 'Find the useful first release.',
     summary:
-      'Deterministic state machines, sub-frame virtualized data grids, WCAG AA accessibility, and zero-layout-shift React applications.',
-    technologies: ['TypeScript', 'React 19', 'Next.js', 'Tailwind CSS', 'WebAssembly'],
-    guarantee: 'Target < 100ms INP across complex data interfaces',
+      'Take a useful idea from unclear requirements to a working experience. I shape the user journey, model the important states, build the frontend, and connect the service boundary.',
+    bullets: [
+      'A first release coherent enough to learn from—not disconnected screens',
+      'Typed React / TypeScript / Next.js interfaces with responsive PWA discipline',
+      'Direct ownership from requirements and planning through code review',
+    ],
+    ctaLabel: 'Inspect the Analytico demo',
+    ctaRoute: '/lab/analytico',
   },
   {
     index: '02.',
-    title: 'Distributed Backend Systems',
+    kicker: 'AI Systems with Boundaries',
+    title: 'Make intelligence inspectable.',
     summary:
-      'Idempotent payment and ledger APIs, event-driven workers, graceful degradation, and strict schema-first RPC contracts.',
-    technologies: ['Node.js', 'Go', 'Rust', 'gRPC', 'GraphQL / REST'],
-    guarantee: 'Designed for zero-downtime rolling upgrades',
+      'Put models where they improve a real decision or workflow. I separate deterministic processing from model interpretation, show what generated an answer, and design for uncertainty and human review.',
+    bullets: [
+      'LLM/API integrations (OpenAI, Gemini, n8n) with explicit system boundaries',
+      'Research foundation in Deep Learning (TensorFlow CNN for Chest X-Rays)',
+      'Clear separation between deterministic local rules and model calls',
+    ],
+    ctaLabel: 'See engineering boundary',
+    ctaRoute: '/engineering',
   },
   {
     index: '03.',
-    title: 'Data Modeling & Storage Engines',
+    kicker: 'Full-Stack Delivery',
+    title: 'Build for real operating conditions.',
     summary:
-      'Relational query tuning, partitioning strategies, read-replica routing, and analytical pipelines bridging OLTP and OLAP workloads.',
-    technologies: ['PostgreSQL', 'ClickHouse', 'Redis', 'DuckDB', 'Kafka'],
-    guarantee: 'Predictable P95 query plans under 10x traffic spikes',
-  },
-  {
-    index: '04.',
-    title: 'Cloud Infrastructure & Observability',
-    summary:
-      'Reproducible Infrastructure-as-Code, OpenTelemetry distributed tracing, automated canary rollbacks, and SLO error-budget alerting.',
-    technologies: ['AWS / GCP', 'Kubernetes', 'Terraform', 'OpenTelemetry', 'Docker'],
-    guarantee: 'Full trace correlation from browser click to SQL span',
+      'Build the interface and the system that makes it dependable. My toolkit spans TypeScript, React, Next.js, PHP, Laravel, Python, and SQL—chosen for reliability, validation, and maintainability.',
+    bullets: [
+      'REST APIs, relational data modeling (MySQL, PostgreSQL, Supabase, SQLite)',
+      'Testing consistency, Docker, CI/CD, Linux, and Paynow payment integrations',
+      'Mentoring junior engineers and enforcing implementation quality',
+    ],
+    ctaLabel: 'Browse selected work',
+    ctaRoute: '/work',
   },
 ];
 
-export const ARCHITECTURE_BLUEPRINTS: ArchitectureBlueprint[] = [
+export const TOOLKIT: ToolkitGroup[] = [
   {
-    id: 'lifecycle',
-    label: 'Request Lifecycle',
-    headline: 'Edge-verified ingress to transactional Postgres write path',
-    description:
-      'Every user mutation traverses a strict four-stage boundary that eliminates duplicate writes, validates payloads at the edge, and preserves full trace context.',
-    tradeoff:
-      'Accepts an extra 4ms idempotency lookup in Redis in exchange for guaranteed zero double-charges during mobile network retries.',
-    layers: [
-      {
-        tier: 'Edge PoP',
-        component: 'Ed25519 Auth & Rate Limiter',
-        detail: 'Verifies short-lived session signature against replicated revocation Bloom filter.',
-        latency: '6ms',
-      },
-      {
-        tier: 'API Gateway',
-        component: 'Typed RPC & Idempotency Key',
-        detail: 'Validates binary schema contract and locks in-flight mutation keys.',
-        latency: '4ms',
-      },
-      {
-        tier: 'Core Service',
-        component: 'Transactional Outbox Worker',
-        detail: 'Commits domain state and domain event atomically inside one SQL transaction.',
-        latency: '14ms',
-      },
-      {
-        tier: 'Storage',
-        component: 'Partitioned Postgres Primary',
-        detail: 'Write-ahead logged commit with synchronous standby replication in region.',
-        latency: '9ms',
-      },
+    index: '01.',
+    title: 'Product Interfaces',
+    principle: 'Shape the experience with typed interfaces, fast iteration, and clear interaction patterns.',
+    tools: [
+      { name: 'TypeScript', icon: '/tech-icons/typescript.svg' },
+      { name: 'React', icon: '/tech-icons/react.svg' },
+      { name: 'Next.js', icon: '/tech-icons/nextjs.svg' },
+      { name: 'Tailwind CSS', icon: '/tech-icons/tailwindcss.svg' },
+      { name: 'Vite', icon: '/tech-icons/vite.svg' },
     ],
   },
   {
-    id: 'sync',
-    label: 'State & Realtime Sync',
-    headline: 'Optimistic client reconciliation with binary delta streams',
-    description:
-      'Collaborative views hydrate from a fast regional read replica and subscribe to sequence-numbered WebSocket deltas without polling.',
-    tradeoff:
-      'Requires explicit version-vector conflict resolution on concurrent edits, avoiding heavy CRDT memory overhead for structured tabular data.',
-    layers: [
-      {
-        tier: 'Browser',
-        component: 'DuckDB-Wasm Local Store',
-        detail: 'Executes instant client-side sorting, grouping, and optimistic row mutations.',
-        latency: '2ms',
-      },
-      {
-        tier: 'Transport',
-        component: 'Multiplexed WebSocket Stream',
-        detail: 'Streams Zstd-compressed binary diffs keyed by monotonic sequence ID.',
-        latency: '18ms',
-      },
-      {
-        tier: 'Fanout',
-        component: 'NATS JetStream Broker',
-        detail: 'Partitions tenant topics horizontally with automatic gap-replay support.',
-        latency: '5ms',
-      },
-      {
-        tier: 'Snapshot',
-        component: 'Regional Read Replica',
-        detail: 'Serves cold-boot hydration queries with zero impact on primary write IOPS.',
-        latency: '12ms',
-      },
+    index: '02.',
+    title: 'Systems & Storage',
+    principle: 'Make it dependable with clear service boundaries, business logic, and durable SQL storage.',
+    tools: [
+      { name: 'PHP', icon: '/tech-icons/php.svg' },
+      { name: 'Laravel', icon: '/tech-icons/laravel.svg' },
+      { name: 'MySQL', icon: '/tech-icons/mysql.svg' },
+      { name: 'PostgreSQL', icon: '/tech-icons/postgresql.svg' },
+      { name: 'Supabase', icon: '/tech-icons/supabase.svg' },
     ],
   },
   {
-    id: 'deploy',
-    label: 'Deployment Topology',
-    headline: 'Progressive canary delivery with automated SLO rollback',
-    description:
-      'Every commit builds deterministic containers verified against ephemeral Postgres branches before rolling out across 5%, 25%, and 100% traffic rings.',
-    tradeoff:
-      'Adds 4 minutes to CI merge-to-prod cycle to eliminate schema lock contention and catch tail-latency regressions pre-GA.',
-    layers: [
-      {
-        tier: 'Build',
-        component: 'Hermetic Container + SBOM',
-        detail: 'Reproducible multi-stage build signed and attested before registry push.',
-        latency: '45s',
-      },
-      {
-        tier: 'Migration',
-        component: 'Expand-Contract SQL Check',
-        detail: 'Verifies zero exclusive table locks on shadow production schema clone.',
-        latency: '18s',
-      },
-      {
-        tier: 'Canary',
-        component: '5% Shadow & Error-Budget Gate',
-        detail: 'Compares P99 latency and 5xx rate against baseline over 10-minute window.',
-        latency: '10m',
-      },
-      {
-        tier: 'Global',
-        component: 'Multi-Region Active-Active',
-        detail: 'Promotes healthy pods across eu-west-2 and us-east-1 with DNS failover.',
-        latency: '0ms',
-      },
+    index: '03.',
+    title: 'Data & Delivery',
+    principle: 'Make the answer visible with purposeful visualization, caching, search, and clean release hygiene.',
+    tools: [
+      { name: 'D3.js', icon: '/tech-icons/d3.svg' },
+      { name: 'Redis', icon: '/tech-icons/redis.svg' },
+      { name: 'Elasticsearch', icon: '/tech-icons/elasticsearch.svg' },
+      { name: 'Git', icon: '/tech-icons/git.svg' },
     ],
   },
 ];
 
-export const EXPERIENCE: ExperienceItem[] = [
+export const FULL_SKILLS_MATRIX = [
   {
-    period: '2024 — 2027',
-    role: 'Staff Full Stack Engineer',
-    company: 'Northbridge Cloud',
-    location: 'London, UK',
-    summary:
-      'Technical lead for the compute control plane and customer observability console serving 1,400+ engineering teams.',
-    deliverable:
-      'Cut P95 scheduling latency by 64% and unified 4 legacy dashboards into one TypeScript design system.',
+    category: 'Frontend Engineering',
+    items: 'TypeScript · JavaScript · React · Next.js · HTML · CSS · Tailwind CSS · Responsive PWA Design',
   },
   {
-    period: '2021 — 2024',
-    role: 'Senior Full Stack Engineer',
-    company: 'Kestrel Clearing',
-    location: 'London, UK',
-    summary:
-      'Architected high-throughput settlement pipelines, real-time treasury workbenches, and multi-currency Postgres ledgers.',
-    deliverable:
-      'Scaled peak daily clearing throughput 4.5x while maintaining 99.98% SLA across European banking rails.',
+    category: 'Backend & Data Systems',
+    items: 'PHP · Laravel · Python · REST APIs · MySQL · PostgreSQL · Supabase · SQLite · Redis · Elasticsearch',
   },
   {
-    period: '2019 — 2021',
-    role: 'Full Stack Software Engineer',
-    company: 'Verve Logistics',
-    location: 'Manchester / Remote',
-    summary:
-      'Built route telemetry APIs, dispatch planning interfaces, and automated billing reconciliation services.',
-    deliverable:
-      'Reduced fleet telemetry ingestion cost by 70% through batched columnar Parquet storage.',
+    category: 'AI & Delivery Tooling',
+    items: 'OpenAI & Gemini APIs · n8n Automation · TensorFlow · Git · Docker · CI/CD · Linux · Automated Testing',
   },
 ];
 
-export const TESTIMONIALS: TestimonialItem[] = [
+export const EXPERIENCE_ROLES: ExperienceRole[] = [
   {
-    quote:
-      'Before Bright redesigned our scheduling console and placement journal, regional failovers required manual operator intervention. Within four months of his architecture rollout, failovers settled automatically in under four seconds and frontend support tickets dropped by half.',
-    author: 'Hannah Lindstrom',
-    role: 'VP of Platform Engineering',
-    organization: 'Northbridge Cloud',
-    context: 'Meridian Compute Fabric · 2026',
+    index: '01',
+    period: 'Jul 2024 — Present',
+    stage: 'Engineering Leadership',
+    role: 'Lead Software Engineer',
+    organization: 'Sichel Technologies',
+    locationOrScope: 'Role context only · internal work is private',
+    headline: 'Owning delivery with a team.',
+    summary:
+      'As Lead Software Engineer, I work on software for real business operations—shaping technical decisions, collaborating across functions, and keeping production systems dependable.',
+    highlights: [
+      'Lead engineering delivery for business applications from requirements and planning through implementation and review.',
+      'Develop and review frontend, backend, and database features while improving testing and release consistency.',
+      'Mentor two junior developers and guide implementation quality across the codebase.',
+    ],
   },
   {
-    quote:
-      'Our reconciliation analysts were losing hours waiting on legacy dashboard queries during market close. Bright moved aggregations to an in-browser columnar engine and rebuilt the API contracts—turning 14-second waits into instant keyboard-driven triage.',
-    author: 'David Okafor',
-    role: 'Director of Clearing Operations',
-    organization: 'Kestrel Clearing',
-    context: 'Kestrel Financial Telemetry · 2025',
+    index: '02',
+    period: 'Jul 2022 — Present',
+    stage: 'Independent Practice',
+    role: 'Web Developer & Founder',
+    organization: 'Webspect AI & Dev',
+    locationOrScope: 'Formerly Webspect IT Solutions',
+    headline: 'From websites to useful products.',
+    summary:
+      'Began web development through Webspect IT Solutions. Under Webspect AI & Dev, I bring full-stack engineering, product design, and practical AI work together for clients and independent products.',
+    highlights: [
+      'Build responsive client websites and web applications from requirements and interface design through delivery.',
+      'Develop full-stack features using JavaScript, TypeScript, React, PHP, Laravel, and MySQL.',
+      'Delivered the live Mist Corporate Services website (mist.co.zw) with clear service, package, and enquiry journeys.',
+    ],
+  },
+  {
+    index: '03',
+    period: 'Aug 2022 — Dec 2023',
+    stage: 'Industry Internship',
+    role: 'Web Development Intern',
+    organization: 'Chigs Technologies',
+    locationOrScope: 'Production web & payment integration',
+    headline: 'Shipping client features and payment rails.',
+    summary:
+      'Gained hands-on commercial engineering experience building production application features, payment integrations, and responsive frontends.',
+    highlights: [
+      'Built and maintained website and web application features across active client engagements.',
+      'Integrated Paynow payments and improved responsive mobile/desktop layouts.',
+    ],
+  },
+  {
+    index: '04',
+    period: 'Feb 2022 — Aug 2022',
+    stage: 'Systems & Design Support',
+    role: 'Creative Designer & IT Support Specialist',
+    organization: 'Finmas Business Consultancy',
+    locationOrScope: 'Bulawayo, Zimbabwe',
+    headline: 'Bridging visual clarity and operational IT.',
+    summary:
+      'Combined visual communication with frontline technical troubleshooting and process documentation.',
+    highlights: [
+      'Produced client marketing materials and visual collateral.',
+      'Resolved hardware and network issues and documented internal IT processes.',
+    ],
   },
 ];
 
-export const WRITINGS: WritingItem[] = [
+export const ENGINEERING_DATA_PATH: EngineeringLayer[] = [
   {
-    id: 'local-first-analytics',
-    date: 'Nov 2026',
-    topic: 'Frontend Systems',
-    readTime: '6 min read',
-    title: 'Replacing Server Pagination with DuckDB-Wasm for Operational Grids',
-    excerpt:
-      'Why shipping 18 MB of columnar Parquet slices to the browser beats chattering REST pagination for financial and telemetry workbenches.',
+    index: '01',
+    tier: 'Input',
+    component: 'CSV file (Sample or local selection)',
+    detail: 'Validates file format and enforces the 5 MB browser memory cap before parsing.',
+    rule: '5 MB file cap',
+  },
+  {
+    index: '02',
+    tier: 'Boundary',
+    component: 'Web Worker (Off main thread)',
+    detail: 'Parses and validates rows in an isolated worker thread up to 20,000 rows.',
+    rule: '20,000 row cap',
+  },
+  {
+    index: '03',
+    tier: 'Result',
+    component: 'Typed deterministic analysis',
+    detail: 'Computes first-to-last trend delta and flags values beyond ±2σ from mean.',
+    rule: 'No AI API call',
+  },
+  {
+    index: '04',
+    tier: 'Interface',
+    component: 'Chart + Inspectable rows',
+    detail: 'Samples chart marks above 200 points while keeping raw table rows inspectable beside rules.',
+    rule: '200-pt chart cap',
+  },
+];
+
+export const FIELD_NOTES: FieldNote[] = [
+  {
+    id: 'explanation-with-chart',
+    index: '01',
+    category: 'Data Product / Analytico',
+    year: '2026',
+    readTime: '3 min read',
+    title: 'An explanation should travel with the chart.',
+    summary:
+      'The sample analysis gives visitors the rule and the raw rows alongside the visual result so every finding can be questioned.',
+    actionLabel: 'Try Analytico Lab',
+    actionRoute: '/lab/analytico',
     sections: [
       {
-        heading: 'The Pagination Tax on Dense Operational UIs',
-        body: 'Traditional offset pagination breaks down the moment an analyst wants to cross-filter 80,000 settlement records by three columns and inspect live subtotals. Every filter change triggers a network round-trip, a skeleton flicker, and redundant database scans.',
+        heading: 'Visible rules build trust faster than opaque summaries',
+        body: 'A trend from first to last value and a two-standard-deviation outlier check are intentionally simple. The important design choice is that each finding sits directly beside the raw table rows so any reader can verify or challenge the conclusion.',
       },
       {
-        heading: 'Columnar Snapshots + Binary Delta Streams',
-        body: 'By fetching an initial Zstd-compressed snapshot into DuckDB-Wasm and applying lightweight WebSocket row deltas in a dedicated Web Worker, filter and group-by operations settle in under 70ms while the main React thread stays locked at 60 fps.',
-      },
-      {
-        heading: 'When Not to Do This',
-        body: 'Datasets exceeding 250 MB per active session or strict row-level PII boundaries still belong behind server-side OLAP engines. The sweet spot is operational working sets between 10,000 and 500,000 rows.',
+        heading: 'No overclaimed inference',
+        body: 'Those simple deterministic rules highlight movement and dispersion clearly without claiming causation or making a black-box forecast.',
       },
     ],
   },
   {
-    id: 'transactional-outbox-postgres',
-    date: 'Aug 2026',
-    topic: 'Distributed Systems',
-    readTime: '5 min read',
-    title: 'Practical Idempotency and Outbox Polling on Partitioned Postgres',
-    excerpt:
-      'Avoiding distributed two-phase commits by pairing deterministic idempotency keys with LISTEN/NOTIFY outbox relays.',
-    sections: [
-      {
-        heading: 'Dual Writes Fail Quietly',
-        body: 'Writing to Postgres and publishing to Kafka as two separate network calls guarantees eventual inconsistency under pod restarts. A single ACID transaction writing both the domain row and an outbox record eliminates the failure window.',
-      },
-      {
-        heading: 'Keeping Polling Pressure Near Zero',
-        body: 'Instead of hammering the primary database every 100ms, the relay worker subscribes to Postgres NOTIFY channels for sub-15ms wakeups and keeps a 5-second fallback sweep using SKIP LOCKED.',
-      },
-    ],
-  },
-  {
-    id: 'zero-drift-contracts',
-    date: 'Apr 2026',
-    topic: 'Tooling & Compilers',
+    id: 'local-privacy-boundary',
+    index: '02',
+    category: 'System Boundary / Privacy',
+    year: '2026',
     readTime: '4 min read',
-    title: 'One AST for Migrations, TypeScript Clients, and Trace Attributes',
-    excerpt:
-      'How unifying database schemas and API contracts cut cross-team integration bugs without slowing local iteration.',
+    title: 'A local demo should say where the file goes.',
+    summary:
+      'The public Analytico flow parses CSV in a Web Worker inside this browser with a 5 MB input limit and 20,000-row cap.',
+    actionLabel: 'Read the engineering architecture',
+    actionRoute: '/engineering',
     sections: [
       {
-        heading: 'Contract Drift Is a Build Graph Problem',
-        body: 'Manual OpenAPI YAML files fall out of sync within weeks of shipping. Treating a single strongly typed schema definition as the source of truth for SQL migrations, runtime encoders, and React hooks removes whole classes of runtime mismatches.',
+        heading: 'Trust boundary built into the UX',
+        body: 'The public Analytico flow has no upload endpoint and makes no external model call. Every byte stays on the visitor’s device—and stating that boundary plainly is part of the product experience.',
       },
       {
-        heading: 'Fast Feedback Matters Most',
-        body: 'If codegen takes 15 seconds, engineers bypass it. Moving our AST compiler to Rust dropped full-monorepo regeneration to 110ms on save.',
+        heading: 'Explicit rejection on bad input',
+        body: 'If a file exceeds 5 MB, crosses 20,000 rows, or lacks numeric columns, the worker returns a clear error instead of quietly falling back to sample data.',
+      },
+    ],
+  },
+  {
+    id: 'fallback-product-decision',
+    index: '03',
+    category: 'Delivery / Compatibility',
+    year: '2026',
+    readTime: '3 min read',
+    title: 'A fallback is a real product decision.',
+    summary:
+      'Some older Android and in-app browsers struggle with heavy client bundles—keeping work and contact paths resilient matters.',
+    actionLabel: 'Explore selected work',
+    actionRoute: '/work',
+    sections: [
+      {
+        heading: 'Designing for real-world devices and networks',
+        body: 'Not every hiring manager or founder reviews your portfolio on a desktop workstation. Ensuring core credentials, case studies, CV access, and direct contact work reliably across constrained devices and connections is an engineering decision, not an afterthought.',
+      },
+      {
+        heading: 'Progressive enhancement',
+        body: 'Core content renders immediately, while heavier interactive tools like the Web Worker CSV explorer layer cleanly on capable browsers.',
       },
     ],
   },

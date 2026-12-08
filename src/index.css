@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #0F172A;
-    background-color: #F8FAFC;
+    color: #15191D;
+    background-color: #F6F5F1;
   }
 
   h1, h2, h3, .font-display {
@@ -20,6 +21,56 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* High-contrast editorial heading gradients */
+.heading-gradient {
+  background: linear-gradient(115deg, #15191D 0%, #1E3A8A 52%, #2E63D6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heading-gradient-accent {
+  background: linear-gradient(110deg, #1D4ED8 0%, #2E63D6 55%, #0284C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heading-gradient-dark {
+  background: linear-gradient(115deg, #FFFFFF 0%, #E0F2FE 55%, #60A5FA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes caretBlink {
+  0%, 48% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caretBlink 1.05s steps(1, end) infinite;
 }
 
 @keyframes marqueeScroll {
@@ -32,14 +83,22 @@
 }
 
 .animate-marquee {
-  animation: marqueeScroll 36s linear infinite;
+  animation: marqueeScroll 38s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-page-enter,
+  .animate-caret {
     animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
   }
 }
